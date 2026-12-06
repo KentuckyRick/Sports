@@ -17,6 +17,23 @@ jobs:
           p=pathlib.Path('team-catalog.json')
           old=json.loads(p.read_text()) if p.exists() else {'schema':1,'leagues':{}}
           leagues=old['leagues']; changed=False
+          def fetch(url):
+            req=urllib.request.Request(url,headers={'User-Agent':'SportsHQ catalog updater'})
+            with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+          def conference_map(path):
+            data=fetch('https://site.api.espn.com/apis/v2/sports/'+path+'/standings?level=3')
+            found={}
+            def walk(node, parent=None):
+              if not isinstance(node,dict): return
+              name=node.get('name') or node.get('displayName')
+              alias=node.get('abbreviation') or node.get('shortName') or ''
+              current=(name,alias) if name else parent
+              for entry in (node.get('standings') or {}).get('entries',[]):
+                tid=(entry.get('team') or {}).get('id')
+                if tid and current: found[str(tid)]=current
+              for child in node.get('children',[]): walk(child,current)
+            for child in data.get('children',[]): walk(child)
+            return found
           for path,minimum in [('basketball/womens-college-basketball',300),('basketball/mens-college-basketball',300),('basketball/nba',30),('basketball/wnba',15),('football/college-football',100),('volleyball/womens-college-volleyball',100),('baseball/college-softball',100)]:
             try:
               url='https://site.api.espn.com/apis/site/v2/sports/'+path+'/teams?limit=1000'+('&groups=50' if 'college-basketball' in path else '')
@@ -30,6 +47,19 @@ jobs:
                     if not id or not name: continue
                     rows[str(id)]={'providerId':str(id),'name':name,'short':t.get('shortDisplayName',''),'location':t.get('location',''),'nickname':t.get('name',''),'abbr':t.get('abbreviation',''),'logo':next((x.get('href','') for x in t.get('logos',[])),''),'url':next((x.get('href','') for x in t.get('links',[]) if 'clubhouse' in x.get('rel',[])),''),'color':t.get('color','')}
               if len(rows)<minimum: raise ValueError(f'Only {len(rows)} teams; minimum {minimum}')
+              previous={str(t.get('providerId')):t for t in leagues.get(path,[])}
+              try:
+                memberships=conference_map(path)
+                print(path,'standings memberships',len(memberships))
+              except Exception as e:
+                memberships={}; print(path,'conference lookup failed:',e)
+              for tid,row in rows.items():
+                if tid in memberships:
+                  row['conference'],row['conferenceAlias']=memberships[tid]
+                elif previous.get(tid,{}).get('conference'):
+                  row['conference']=previous[tid]['conference']
+                  row['conferenceAlias']=previous[tid].get('conferenceAlias','')
+              print(path,'matched conference memberships',sum(bool(t.get('conference')) for t in rows.values()),'of',len(rows))
               leagues[path]=sorted(rows.values(),key=lambda t:t['name']); changed=True
               print(path,len(rows))
             except Exception as e: print('Retaining previous catalog for',path,':',e)
