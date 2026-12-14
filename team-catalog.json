@@ -13423,7 +13423,7 @@
         "location": "Kentucky Christian",
         "nickname": "Knights",
         "abbr": "KYCHR",
-        "logo": "",
+        "logo": "https://a.espncdn.com/guid/5dd8d441-ee03-d21f-09dd-f72518f7e136/logos/default.png",
         "url": "https://www.espn.com/college-football/team/_/id/3077/kentucky-christian-knights",
         "color": "000000"
       },
@@ -15729,7 +15729,7 @@
         "location": "Reinhardt",
         "nickname": "Eagles",
         "abbr": "RHDT",
-        "logo": "",
+        "logo": "https://a.espncdn.com/guid/0f713f96-2156-0a66-f7a0-e162e9be8216/logos/default.png",
         "url": "https://www.espn.com/college-football/team/_/id/2890/reinhardt-eagles",
         "color": ""
       },
@@ -17596,7 +17596,7 @@
         "location": "Virginia Lynchburg",
         "nickname": "Dragons",
         "abbr": "VUL",
-        "logo": "",
+        "logo": "https://a.espncdn.com/guid/dc48a172-86b5-806d-0fea-c23cb138123a/logos/default.png",
         "url": "https://www.espn.com/college-football/team/_/id/2355/virginia-lynchburg-dragons",
         "color": ""
       },
@@ -25685,7 +25685,9 @@
         "abbr": "NEB",
         "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
         "url": "",
-        "color": "FE0D04"
+        "color": "FE0D04",
+        "conference": "Big 10 Conference",
+        "conferenceAlias": "big10"
       },
       {
         "providerId": "857",
@@ -27441,7 +27443,9 @@
         "abbr": "UCLA",
         "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
         "url": "",
-        "color": "005A94"
+        "color": "005A94",
+        "conference": "Big 10 Conference",
+        "conferenceAlias": "big10"
       },
       {
         "providerId": "481",
@@ -27796,6 +27800,17 @@
         "color": "18005a"
       },
       {
+        "providerId": "129817",
+        "name": "West Florida Argonauts",
+        "short": "West Florida",
+        "location": "West Florida",
+        "nickname": "Argonauts",
+        "abbr": "WES",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2697.png",
+        "url": "",
+        "color": ""
+      },
+      {
         "providerId": "129696",
         "name": "West Georgia Wolves",
         "short": "West Georgia",
@@ -28028,5 +28043,5 @@
       }
     ]
   },
-  "updated": "2026-12-07T10:44:30.573412+00:00"
+  "updated": "2026-12-14T11:27:48.651535+00:00"
 }
